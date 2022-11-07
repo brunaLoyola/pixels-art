@@ -9,9 +9,9 @@ const color = document.querySelectorAll('#color-palette .color')
 stylePalette();
 buttonColorsRandom();
 
-let clique = document.querySelector('.button-random-color');
+let clique = document.querySelector('#button-random-color');
 
-clique = addEventListener('click', () => {
+clique.addEventListener('click', () => {
     for (let i = 0; i < 4; i+=1) {
 
     coresPadrao[i] = geradorDeCores();
