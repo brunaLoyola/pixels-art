@@ -1,24 +1,52 @@
 let coresPadrao = ['#000000', '#D718B6', '#FF09BC', '#21E3C4'];
 let colorPalette = document.querySelector('#color-palette');
+let body = document.querySelector('body');
 
+
+let corFundo = '#ffffff';
 
 creatElement();
 
 const color = document.querySelectorAll('#color-palette .color')
 
-stylePalette();
+stylePalette(coresPadrao);
 buttonColorsRandom();
 
-let clique = document.querySelector('#button-random-color');
+criandoBoard();
+let quadro = document.querySelector('#pixel-board');
 
+creatMatriz();
+
+
+const pixel = document.querySelectorAll('div .pixel');
+
+console.log(pixel);
+
+let clique = document.querySelector('#button-random-color');
 clique.addEventListener('click', () => {
+    let coresAleatorias = [''];
     for (let i = 0; i < 4; i+=1) {
 
-    coresPadrao[i] = geradorDeCores();
+    coresAleatorias[i] = geradorDeCores();
 }
-    stylePalette();
-    console.log(coresPadrao);
+    stylePalette(coresAleatorias);
+    
+    localStorage.setItem('colorPalette', coresAleatorias);
+    
+    
 });
+
+// window.addEventListener('load', function () {
+    
+    
+
+//         coresRecuperadas = recuperaPalette();
+    
+//         stylePalette(coresRecuperadas);
+    
+//         console.log(coresRecuperadas);
+    
+// });
 
 function creatElement() {
     for (let i = 0; i < coresPadrao.length; i+=1) {
@@ -30,55 +58,57 @@ function creatElement() {
     }
 }
 
-function stylePalette() { 
+function creatMatriz() {
+    let matriz = [''];
+    
+    for (let lin = 0; lin <= 4 ; lin++) {
+        matriz[lin] = [];
+        for (let col = 0; col <= 4; col++) {
+        matriz[lin][col]= document.createElement("div");
+        matriz[lin][col].innerText = ' ';
+        matriz[lin][col].className = "pixel";
+        quadro.appendChild(matriz[lin][col]);
+        }
+    
+    }
+    console.log(matriz);
+
+}
+
+function criandoBoard() { 
+        let board= document.createElement("div");
+        board.innerText = ' ';
+    board.id = 'pixel-board';
+        body.appendChild(board);  
+
+}
+
+function stylePalette(cores) { 
 
     color[0].style.border = '1px solid black';
-    color[0].style.padding = '50px '
+    color[0].style.padding = '30px '
     color[0].style.display = 'inline-block'
     color[0].style.margin = '5px';
     color[0].style.backgroundColor = "#000000";
     
     for (let i = 1; i < color.length; i+=1) {
-        color[i].style.border = '1px solid black';
-        color[i].style.padding = '50px '
-        color[i].style.display = 'inline-block'
-        color[i].style.margin = '5px';
-        color[i].style.backgroundColor = coresPadrao[i];
-
+        color[i].style.backgroundColor = cores[i];
     }
-
     colorPalette.style.textAlign = 'center';
-
 }
 
 function buttonColorsRandom() { 
+    //Criando Botão
     let criandoBotao = document.createElement("button");
-    
     criandoBotao.innerText = 'Cores aleatórias';
     criandoBotao.id = "button-random-color";
     colorPalette.appendChild(criandoBotao);
-    // console.log(criandoBotao);
-
-    //CSS
-    criandoBotao.style.padding = '10px';
-    criandoBotao.style.textAlign = 'center';
-    criandoBotao.style.fontSize = '20px';
-    criandoBotao.style.display = 'flex';
-    criandoBotao.style.marginLeft = 'auto';
-    criandoBotao.style.marginRight = 'auto';
-    criandoBotao.style.backgroundColor = '#5F1A1F';
-    criandoBotao.style.color = '#FFFF';
-    criandoBotao.style.fontFamily = 'fantasy';
-
-    // console.log(criandoBotao);
 }
 
 function geradorDeCores() {
-
     let novasCores = ['#000000'];
     let hexadecimais = '0123456789ABCDEF';
-    let cor = '';
-    
+    let cor = '';    
         for (let i = 0; i < 6; i+=1) {
             cor = '#';
             for (let j = 0; j < 6; j++) {
@@ -88,3 +118,16 @@ function geradorDeCores() {
         }
     return novasCores;
 }
+
+// function recuperaPalette() {
+
+//     let recuperado = [''];
+
+//     let palettaRecuperada = localStorage.getItem('colorPalette');
+    
+    
+//         recuperado = palettaRecuperada;
+        
+    
+//     return recuperado;
+// }
