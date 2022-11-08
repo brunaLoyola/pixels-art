@@ -1,52 +1,48 @@
-let coresPadrao = ['#000000', '#D718B6', '#FF09BC', '#21E3C4'];
-let colorPalette = document.querySelector('#color-palette');
-let body = document.querySelector('body');
+const coresPadrao = ['#000000', '#D718B6', '#FF09BC', '#21E3C4'];
+const colorPalette = document.querySelector('#color-palette');
+const body = document.querySelector('body');
+const boardSize = document.querySelector('#board-size');
 
+let tamanho = 5; 
 
-let corFundo = '#ffffff';
 
 creatElement();
 
-const color = document.querySelectorAll('#color-palette .color')
+const color = document.querySelectorAll('#color-palette .color');
 
 stylePalette(coresPadrao);
 buttonColorsRandom();
 
+criandoBotaoInput();
+
+
+const criandoNovaBoard = document.querySelector('#generate-board');
+criandoNovaBoard.addEventListener('click', () => { 
+    console.log(tamanho);
+    creatMatriz(tamanho);
+});
+
 criandoBoard();
-let quadro = document.querySelector('#pixel-board');
 
-creatMatriz();
 
+
+const quadro = document.querySelector('#pixel-board');
+
+creatMatriz(tamanho);
+
+window.reload = (recuperaPalette());
 
 const pixel = document.querySelectorAll('div .pixel');
 
-console.log(pixel);
-
-let clique = document.querySelector('#button-random-color');
+const clique = document.querySelector('#button-random-color');
 clique.addEventListener('click', () => {
-    let coresAleatorias = [''];
-    for (let i = 0; i < 4; i+=1) {
-
+    let coresAleatorias = ['#000000'];
+    for (let i = 1; i <= 4; i += 1){
     coresAleatorias[i] = geradorDeCores();
 }
     stylePalette(coresAleatorias);
-    
-    localStorage.setItem('colorPalette', coresAleatorias);
-    
-    
+    localStorage.setItem('colorPalette', JSON.stringify(coresAleatorias));
 });
-
-// window.addEventListener('load', function () {
-    
-    
-
-//         coresRecuperadas = recuperaPalette();
-    
-//         stylePalette(coresRecuperadas);
-    
-//         console.log(coresRecuperadas);
-    
-// });
 
 function creatElement() {
     for (let i = 0; i < coresPadrao.length; i+=1) {
@@ -54,16 +50,14 @@ function creatElement() {
         criandoCores.innerText = ' ';
         criandoCores.className = "color";
         colorPalette.appendChild(criandoCores);  
-        // console.log(criandoCores);
     }
 }
 
-function creatMatriz() {
+function creatMatriz(tamanho) {
     let matriz = [''];
-    
-    for (let lin = 0; lin <= 4 ; lin++) {
+    for (let lin = 0; lin <= tamanho-1; lin+=1) {
         matriz[lin] = [];
-        for (let col = 0; col <= 4; col++) {
+        for (let col = 0; col <= tamanho-1; col++) {
         matriz[lin][col]= document.createElement("div");
         matriz[lin][col].innerText = ' ';
         matriz[lin][col].className = "pixel";
@@ -72,7 +66,6 @@ function creatMatriz() {
     
     }
     console.log(matriz);
-
 }
 
 function criandoBoard() { 
@@ -93,6 +86,16 @@ function stylePalette(cores) {
     
     for (let i = 1; i < color.length; i+=1) {
         color[i].style.backgroundColor = cores[i];
+    }
+    colorPalette.style.textAlign = 'center';
+}
+function stylePaletteRecu(cores2) { 
+
+   
+    for (let i = 0; i < 4; i++) {
+    
+    
+    color[i].style.backgroundColor = cores2[i];
     }
     colorPalette.style.textAlign = 'center';
 }
@@ -119,15 +122,35 @@ function geradorDeCores() {
     return novasCores;
 }
 
-// function recuperaPalette() {
+function criandoBotaoInput() { 
 
-//     let recuperado = [''];
+    let criandoInput = document.createElement('input');
+    criandoInput.setAttribute("type", 'number');
 
-//     let palettaRecuperada = localStorage.getItem('colorPalette');
     
+    criandoInput.id = "board-size";
+    colorPalette.appendChild(criandoInput);
+
+
+    let criandoVqv = document.createElement('button');
+    criandoVqv.innerText = 'VQV';
+    criandoVqv.id = "generate-board";
+    colorPalette.appendChild(criandoVqv);
+
+
+    console.log(criandoVqv);
     
-//         recuperado = palettaRecuperada;
+}
+
+function recuperaPalette() {
+    let coresRecuperadas = [''];
+    let palettaRecuperada = [''];
+    
+    for (let i = 0; i <= 4; i += 1) {
+            palettaRecuperada = JSON.parse(localStorage.getItem('colorPalette'));
+            coresRecuperadas[i] = palettaRecuperada[i];
         
-    
-//     return recuperado;
-// }
+        }
+    stylePalette(coresRecuperadas);
+    return coresRecuperadas;
+}
