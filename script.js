@@ -148,11 +148,15 @@ function recuperaPalette() {
     let coresRecuperadas = [''];
     let palettaRecuperada = [''];
     
-    for (let i = 0; i <= 4; i += 1) {
+    palettaRecuperada = JSON.parse(localStorage.getItem('colorPalette'));
+
+    if (palettaRecuperada != null) {
+        for (let i = 0; i <= 4; i += 1) {
             palettaRecuperada = JSON.parse(localStorage.getItem('colorPalette'));
             coresRecuperadas[i] = palettaRecuperada[i];
         
         }
+    }  
     stylePalette(coresRecuperadas);
     return coresRecuperadas;
 }
