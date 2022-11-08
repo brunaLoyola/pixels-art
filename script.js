@@ -12,16 +12,15 @@ creatElement();
 const color = document.querySelectorAll('#color-palette .color');
 
 stylePalette(coresPadrao);
-buttonColorsRandom();
-
-criandoBotaoInput();
+buttons();
 
 
-const criandoNovaBoard = document.querySelector('#generate-board');
-criandoNovaBoard.addEventListener('click', () => { 
-    console.log(tamanho);
-    creatMatriz(tamanho);
-});
+// criandoBotaoInput();
+// const criandoNovaBoard = document.querySelector('#generate-board');
+// criandoNovaBoard.addEventListener('click', () => { 
+//     console.log(tamanho);
+//     creatMatriz(tamanho);
+// });
 
 criandoBoard();
 
@@ -29,10 +28,7 @@ criandoBoard();
 
 const quadro = document.querySelector('#pixel-board');
 
-creatMatriz(tamanho);
-
-
-window.onload = (recuperaPalette());
+window.onload = (onLoad());
 
 const pixel = document.querySelectorAll('div .pixel');
 
@@ -46,6 +42,24 @@ clique.addEventListener('click', () => {
     localStorage.setItem('colorPalette', JSON.stringify(coresAleatorias));
 });
 
+const limpa = document.querySelector('#clear-board');
+limpa.addEventListener('click', () => {
+    let matrizLimpa = '#ffffff';
+    for (let i = 1; i <= tamanho; i += 1){
+        pixel[i] = matrizLimpa;
+}
+    (coresAleatorias);
+    localStorage.setItem('colorPalette', JSON.stringify(coresAleatorias));
+});
+
+console.log(color);
+
+
+
+
+
+
+//FUNÇÕES
 function creatElement() {
     for (let i = 0; i < coresPadrao.length; i+=1) {
         let criandoCores = document.createElement("div");
@@ -91,23 +105,19 @@ function stylePalette(cores) {
     }
     colorPalette.style.textAlign = 'center';
 }
-function stylePaletteRecu(cores2) { 
 
-   
-    for (let i = 0; i < 4; i++) {
-    
-    
-    color[i].style.backgroundColor = cores2[i];
-    }
-    colorPalette.style.textAlign = 'center';
-}
 
-function buttonColorsRandom() { 
+function buttons() { 
     //Criando Botão
-    let criandoBotao = document.createElement("button");
-    criandoBotao.innerText = 'Cores aleatórias';
-    criandoBotao.id = "button-random-color";
-    colorPalette.appendChild(criandoBotao);
+    let botaoAleatoria = document.createElement("button");
+    botaoAleatoria.innerText = 'Cores aleatórias';
+    botaoAleatoria.id = "button-random-color";
+    colorPalette.appendChild(botaoAleatoria);
+
+    let botaoLimpar = document.createElement("button");
+    botaoLimpar.innerText = 'Limpar';
+    botaoLimpar.id = "clear-board";
+    colorPalette.appendChild(botaoLimpar);
 }
 
 function geradorDeCores() {
@@ -124,25 +134,25 @@ function geradorDeCores() {
     return novasCores;
 }
 
-function criandoBotaoInput() { 
+// function criandoBotaoInput() { 
 
-    let criandoInput = document.createElement('input');
-    criandoInput.setAttribute("type", 'number');
+//     let criandoInput = document.createElement('input');
+//     criandoInput.setAttribute("type", 'number');
 
     
-    criandoInput.id = "board-size";
-    colorPalette.appendChild(criandoInput);
+//     criandoInput.id = "board-size";
+//     colorPalette.appendChild(criandoInput);
 
 
-    let criandoVqv = document.createElement('button');
-    criandoVqv.innerText = 'VQV';
-    criandoVqv.id = "generate-board";
-    colorPalette.appendChild(criandoVqv);
+//     let criandoVqv = document.createElement('button');
+//     criandoVqv.innerText = 'VQV';
+//     criandoVqv.id = "generate-board";
+//     colorPalette.appendChild(criandoVqv);
 
 
-    console.log(criandoVqv);
+//     console.log(criandoVqv);
     
-}
+// }
 
 function recuperaPalette() {
     let coresRecuperadas = [''];
@@ -159,4 +169,16 @@ function recuperaPalette() {
     }  
     stylePalette(coresRecuperadas);
     return coresRecuperadas;
+}
+
+function pegando() {
+    
+}
+
+
+function onLoad() { 
+    
+    color[0].classList.add('selected');
+    recuperaPalette();
+    creatMatriz(tamanho);
 }
