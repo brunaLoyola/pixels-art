@@ -12,7 +12,6 @@ body {
     font-size: 50px;
     color: #ffff;
     text-align: center;
-
 }  
 
 .color {
@@ -36,13 +35,24 @@ body {
     font-family: 'fantasy';
 
 }
-#pixel-board{
+
+#grid {
+
+position: absolute;
+    top: 35%;
+    left: 30%;
+    right: 50%;
+    margin-right: 50%; 
+
+}
+
+#pixel-board {
   display:grid ;
 	grid-template-columns: repeat(5, 1fr);
   margin-top: 10px;
   width: 40px;  
 }
-.pixel{
+.pixel {
   border: 1px solid black;
   padding: 30px;
   width: 40px; 
@@ -54,7 +64,8 @@ body {
 #colorPalette {
   align-items: center;
 }
-#generate-board{
+
+#generate-board {
   padding: 7px;
   text-align:center;
   font-size: 10px;
@@ -67,7 +78,7 @@ body {
   margin-left: 5px;
 }
 
-#board-size{
+#board-size {
 
   margin-bottom: 50px;
   padding: 5px;

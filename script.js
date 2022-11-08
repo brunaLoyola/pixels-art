@@ -1,6 +1,7 @@
 const coresPadrao = ['#000000', '#D718B6', '#FF09BC', '#21E3C4'];
 const colorPalette = document.querySelector('#color-palette');
 const body = document.querySelector('body');
+const grid = document.querySelector('#grid');
 const boardSize = document.querySelector('#board-size');
 
 let tamanho = 5; 
@@ -30,7 +31,8 @@ const quadro = document.querySelector('#pixel-board');
 
 creatMatriz(tamanho);
 
-window.reload = (recuperaPalette());
+
+window.onload = (recuperaPalette());
 
 const pixel = document.querySelectorAll('div .pixel');
 
@@ -71,8 +73,8 @@ function creatMatriz(tamanho) {
 function criandoBoard() { 
         let board= document.createElement("div");
         board.innerText = ' ';
-    board.id = 'pixel-board';
-        body.appendChild(board);  
+        board.id = 'pixel-board';
+        grid.appendChild(board);  
 
 }
 
