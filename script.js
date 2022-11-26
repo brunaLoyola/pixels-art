@@ -53,6 +53,7 @@ limpa.addEventListener('click', () => {
 });
 
 colorPalette.addEventListener('click', clicaNaPaleta);
+grid.addEventListener('click', pintando);
 
 console.log(color);
 
@@ -189,12 +190,17 @@ function clicaNaPaleta(evento) {
         
     }
     
-
+    return seletor;
 }
 
-function pintando(){
+function pintando(evento) {
+    let pixelClicado = evento.target.id;
+    let cor = document.querySelector('.selected').style.backgroundColor;
+    let seletor = document.getElementById(`${pixelClicado}`).style.backgroundColor = cor;
 
     
+        
+    console.log(cor);
 }
 
 function onLoad() { 
