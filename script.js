@@ -3,6 +3,8 @@ const colorPalette = document.querySelector('#color-palette');
 const body = document.querySelector('body');
 const grid = document.querySelector('#grid');
 const boardSize = document.querySelector('#board-size');
+const buttons = document.querySelector('#buttons');
+
 
 let tamanho = 5; 
 
@@ -12,8 +14,8 @@ creatElement();
 const color = document.querySelectorAll('#color-palette .color');
 
 stylePalette(coresPadrao);
-buttons();
-
+button();
+buttonClear();
 
 // criandoBotaoInput();
 // const criandoNovaBoard = document.querySelector('#generate-board');
@@ -23,8 +25,6 @@ buttons();
 // });
 
 criandoBoard();
-
-
 
 const quadro = document.querySelector('#pixel-board');
 
@@ -44,23 +44,19 @@ clique.addEventListener('click', () => {
 
 const limpa = document.querySelector('#clear-board');
 limpa.addEventListener('click', () => {
-    let matrizLimpa = '#ffffff';
-    for (let i = 1; i <= tamanho; i += 1){
-        pixel[i] = matrizLimpa;
-}
-    (coresAleatorias);
-    localStorage.setItem('colorPalette', JSON.stringify(coresAleatorias));
+    let matriz = Array.from(document.querySelectorAll('.pixel'));
+    matriz.forEach(element => {
+        element.style.backgroundColor= 'white';
+      });
+    console.log(matriz);
+
+    localStorage.setItem('pixelBoard', JSON.stringify(matriz));
 });
 
 colorPalette.addEventListener('click', clicaNaPaleta);
 grid.addEventListener('click', pintando);
 
 console.log(color);
-
-
-
-
-
 
 //FUNÇÕES
 function creatElement() {
@@ -113,17 +109,19 @@ function stylePalette(cores) {
 }
 
 
-function buttons() { 
+function button() { 
     //Criando Botão
     let botaoAleatoria = document.createElement("button");
     botaoAleatoria.innerText = 'Cores aleatórias';
     botaoAleatoria.id = "button-random-color";
-    colorPalette.appendChild(botaoAleatoria);
+    buttons.appendChild(botaoAleatoria);
+}
 
+function buttonClear () {
     let botaoLimpar = document.createElement("button");
     botaoLimpar.innerText = 'Limpar';
     botaoLimpar.id = "clear-board";
-    colorPalette.appendChild(botaoLimpar);
+    buttons.appendChild(botaoLimpar);
 }
 
 function geradorDeCores() {
@@ -189,7 +187,6 @@ function clicaNaPaleta(evento) {
         }
         
     }
-    
     return seletor;
 }
 
@@ -198,9 +195,8 @@ function pintando(evento) {
     let cor = document.querySelector('.selected').style.backgroundColor;
     let seletor = document.getElementById(`${pixelClicado}`).style.backgroundColor = cor;
 
-    
-        
     console.log(cor);
+    return seletor;
 }
 
 function onLoad() { 

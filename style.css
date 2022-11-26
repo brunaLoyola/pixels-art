@@ -23,26 +23,28 @@ body {
 
 }
 
+#buttons{
+  display: flex;
+  justify-content: center;
+}
+
 #button-random-color {
     padding: 10px;
     text-align:center;
     font-size: 15px;
-    display: flex;
-    margin-left: auto;
-    margin-right:auto;
+    margin: 10px ;
+
     background-color: #5F1A1F;
     color: #ffffff;
     font-family: 'fantasy';
 
 }
 #clear-board {
+  
     padding: 7px;
     text-align:center;
-    font-size: 10 px;
-    display: inline;
-    margin-top: 10px  ;
-    margin-left: auto;
-    margin-right:auto;
+    font-size: 10px;
+    margin: 10px;
     background-color: #5F1A1F;
     color: #ffffff;
     font-family: 'fantasy';
