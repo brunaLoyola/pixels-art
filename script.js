@@ -52,6 +52,8 @@ limpa.addEventListener('click', () => {
     localStorage.setItem('colorPalette', JSON.stringify(coresAleatorias));
 });
 
+colorPalette.addEventListener('click', clicaNaPaleta);
+
 console.log(color);
 
 
@@ -64,6 +66,7 @@ function creatElement() {
     for (let i = 0; i < coresPadrao.length; i+=1) {
         let criandoCores = document.createElement("div");
         criandoCores.innerText = ' ';
+        criandoCores.id = `color-${i+1}`;
         criandoCores.className = "color";
         colorPalette.appendChild(criandoCores);  
     }
@@ -76,8 +79,10 @@ function creatMatriz(tamanho) {
         for (let col = 0; col <= tamanho-1; col++) {
         matriz[lin][col]= document.createElement("div");
         matriz[lin][col].innerText = ' ';
+        matriz[lin][col].id = `pixel-${lin+1}.${col+1}`;
         matriz[lin][col].className = "pixel";
         quadro.appendChild(matriz[lin][col]);
+    
         }
     
     }
@@ -171,10 +176,26 @@ function recuperaPalette() {
     return coresRecuperadas;
 }
 
-function pegando() {
+function clicaNaPaleta(evento) {
+    let corClicada = evento.target.id;
+    let seletor = document.querySelector(`#${corClicada}`);
+
+    seletor.classList.add('selected');
+
+    for (let i = 0; i < color.length; i++) {
+        if(color[i] !== seletor){
+            color[i].classList.remove('selected');  
+        }
+        
+    }
     
+
 }
 
+function pintando(){
+
+    
+}
 
 function onLoad() { 
     
