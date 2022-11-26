@@ -5,7 +5,6 @@ const grid = document.querySelector('#grid');
 const boardSize = document.querySelector('#board-size');
 const buttons = document.querySelector('#buttons');
 
-
 let tamanho = 5; 
 
 
@@ -108,6 +107,13 @@ function stylePalette(cores) {
     colorPalette.style.textAlign = 'center';
 }
 
+function buttonClear() { 
+    //Criando Botão
+    let botaoLimpar = document.createElement("button");
+    botaoLimpar.innerText = 'Limpar';
+    botaoLimpar.id = "clear-board";
+    buttons.appendChild(botaoLimpar);
+}
 
 function button() { 
     //Criando Botão
@@ -199,9 +205,12 @@ function pintando(evento) {
     return seletor;
 }
 
+
+
 function onLoad() { 
     
     color[0].classList.add('selected');
     recuperaPalette();
     creatMatriz(tamanho);
+    
 }
