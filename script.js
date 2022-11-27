@@ -50,12 +50,12 @@ limpa.addEventListener('click', () => {
     console.log(matriz);
 
     localStorage.setItem('pixelBoard', JSON.stringify(matriz));
+
 });
 
 colorPalette.addEventListener('click', clicaNaPaleta);
 grid.addEventListener('click', pintando);
 
-console.log(color);
 
 //FUNÇÕES
 function creatElement() {
@@ -82,7 +82,11 @@ function creatMatriz(tamanho) {
         }
     
     }
-    console.log(matriz);
+    matriz = Array.from(document.querySelectorAll('.pixel'));
+    matriz.forEach(element => {
+        element.style.backgroundColor= 'white';
+      });
+
 }
 
 function criandoBoard() { 
@@ -201,8 +205,40 @@ function pintando(evento) {
     let cor = document.querySelector('.selected').style.backgroundColor;
     let seletor = document.getElementById(`${pixelClicado}`).style.backgroundColor = cor;
 
-    console.log(cor);
-    return seletor;
+    salvando();
+}
+
+function salvando(){
+  
+    let matriz = [''];
+    for (let lin = 0; lin <= tamanho-1; lin+=1) {
+        matriz[lin] = [];
+        for (let col = 0; col <= tamanho-1; col++) {
+        matriz[lin][col] = document.getElementById(`pixel-${lin+1}.${col+1}`).style.backgroundColor;
+        }   
+    }
+   
+    localStorage.setItem('pixelBoard', JSON.stringify(matriz));
+}
+
+function recuperaMatriz(){
+    let pixel = [''];
+    let matrizRecuperada = [''];
+
+    
+    matrizRecuperada = JSON.parse(localStorage.getItem('pixelBoard'));
+
+    if (matrizRecuperada != null) {
+        let matriz = [''];
+        for (let lin = 0; lin <= tamanho-1; lin+=1) {
+            matriz[lin] = [];
+            for (let col = 0; col <= tamanho-1; col++) {
+            matriz[lin][col] = matrizRecuperada[lin][col];
+            pixel = document.getElementById(`pixel-${lin+1}.${col+1}`).style.backgroundColor = matriz[lin][col];
+        }
+        
+    }
+    }
 }
 
 
@@ -212,5 +248,5 @@ function onLoad() {
     color[0].classList.add('selected');
     recuperaPalette();
     creatMatriz(tamanho);
-    
+    recuperaMatriz();
 }
