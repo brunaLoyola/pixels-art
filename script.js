@@ -16,13 +16,6 @@ stylePalette(coresPadrao);
 button();
 buttonClear();
 
-// criandoBotaoInput();
-// const criandoNovaBoard = document.querySelector('#generate-board');
-// criandoNovaBoard.addEventListener('click', () => { 
-//     console.log(tamanho);
-//     creatMatriz(tamanho);
-// });
-
 criandoBoard();
 
 const quadro = document.querySelector('#pixel-board');
@@ -73,6 +66,11 @@ function creatMatriz(tamanho) {
     for (let lin = 0; lin <= tamanho-1; lin+=1) {
         matriz[lin] = [];
         for (let col = 0; col <= tamanho-1; col++) {
+  /*  let remove = document.getElementById(`pixel-${lin+1}.${col+1}`); 
+    if (remove != null) {
+    remove.outerHTML = '';
+    }*/
+        matriz[lin][col]= document.removeChild(node)    
         matriz[lin][col]= document.createElement("div");
         matriz[lin][col].innerText = ' ';
         matriz[lin][col].id = `pixel-${lin+1}.${col+1}`;
@@ -148,26 +146,6 @@ function geradorDeCores() {
     return novasCores;
 }
 
-// function criandoBotaoInput() { 
-
-//     let criandoInput = document.createElement('input');
-//     criandoInput.setAttribute("type", 'number');
-
-    
-//     criandoInput.id = "board-size";
-//     colorPalette.appendChild(criandoInput);
-
-
-//     let criandoVqv = document.createElement('button');
-//     criandoVqv.innerText = 'VQV';
-//     criandoVqv.id = "generate-board";
-//     colorPalette.appendChild(criandoVqv);
-
-
-//     console.log(criandoVqv);
-    
-// }
-
 function recuperaPalette() {
     let coresRecuperadas = [''];
     let palettaRecuperada = [''];
@@ -212,8 +190,6 @@ function salvandoBoard(seletor){
         
     localStorage.setItem('pixelBoard', JSON.stringify(matriz));
 
-<<<<<<< HEAD
-=======
     salvando();
 }
 
@@ -248,7 +224,6 @@ function recuperaMatriz(){
         
     }
     }
->>>>>>> 3a1bd69d69c0545c2af1c0e3c4a1068f43cb7350
 }
 
 
