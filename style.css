@@ -23,9 +23,14 @@ body {
 
 }
 
+
 #buttons{
   display: flex;
+  width: 400px;
+  flex-wrap: wrap;
+  margin: auto;
   justify-content: center;
+  
 }
 
 #button-random-color {
@@ -33,12 +38,13 @@ body {
     text-align:center;
     font-size: 15px;
     margin: 10px ;
-
     background-color: #5F1A1F;
     color: #ffffff;
     font-family: 'fantasy';
+    order: 0;
 
 }
+
 #clear-board {
   
     padding: 7px;
@@ -48,24 +54,35 @@ body {
     background-color: #5F1A1F;
     color: #ffffff;
     font-family: 'fantasy';
-
+    order: 1;
+}
+#generate-board {
+  
+  padding: 7px;
+  text-align:center;
+  font-size: 10px;
+  margin: 10px;
+  background-color: #5F1A1F;
+  color: #ffffff;
+  font-family: 'fantasy';
+  order: 3;
 }
 
-#grid {
+#board-size{
+  order: 2;
+}
 
-position: absolute;
-    top: 35%;
-    left: 38.3%;
-    right: 50%;
-    margin-right: 50%;  
+#board {
+  display: flex;
+  justify-content: center;
+  margin: auto;
 
 }
 
 #pixel-board {
-  display:grid ;
-	grid-template-columns: repeat(5, 1fr);
-  margin-top: 10px;
-  width: 40px;  
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 310px;
 }
 .pixel {
   border: 1px solid black;
@@ -79,18 +96,6 @@ position: absolute;
   align-items: center;
 }
 
-#generate-board {
-  padding: 7px;
-  text-align:center;
-  font-size: 10px;
-  margin-left: auto;
-  margin-right:auto;
-  background-color: #5F1A1F;
-  color: #ffffff;
-  font-family: 'fantasy';
-  margin-top: 20px;
-  margin-left: 5px;
-}
 
 #board-size {
 
