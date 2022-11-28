@@ -200,9 +200,14 @@ function pintando(evento) {
     let pixelClicado = evento.target.id;
     let cor = document.querySelector('.selected').style.backgroundColor;
     let seletor = document.getElementById(`${pixelClicado}`).style.backgroundColor = cor;
+     return
+}
 
-    console.log(cor);
-    return seletor;
+function salvandoBoard(seletor){
+    let matriz = document.getElementById(`${seletor}`).style.backgroundColor;
+        
+    localStorage.setItem('pixelBoard', JSON.stringify(matriz));
+
 }
 
 
