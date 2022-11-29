@@ -18,17 +18,6 @@ buttonClear();
 
 vqv.addEventListener('click', () => { 
     verificaTamanho();
-    let value = boardSize.value;
-
-    if(value < 5 ){
-        creatMatriz(tamanho);
-    }if (value > 50) {
-        creatMatriz(50);
-    }
-    else{
-        creatMatriz(value);
-    }
-
 });
 
 
@@ -64,25 +53,8 @@ limpa.addEventListener('click', () => {
 });
 
 colorPalette.addEventListener('click', clicaNaPaleta);
-board.addEventListener('click', pintando);
+quadro.addEventListener('click', pintando);
 
-vqv.addEventListener('click', () =>{
-    verificaTamanho();
-
-    let value = boardSize.value;
-    quadro.innerHTML = '';
-    if (verificaTamanho() === true) {
-        if(value <= 5){
-            creatMatriz(5);
-        }
-        if(value >= 50){
-            creatMatriz(50);
-        }else{
-            creatMatriz(value);
-        }
-    
-    }
-});
 
 
 //FUNÇÕES
@@ -102,7 +74,7 @@ function creatMatriz(tamanho) {
 
     for (let lin = 0; lin <= tamanho-1; lin+=1) {
         matriz[lin] = [];
-        for (let col = 0; col <= tamanho-1; col++) {
+        for (let col = 0; col <= tamanho-1; col+=1) {
         matriz[lin][col]= document.createElement("div");
         matriz[lin][col].innerText = ' ';
         matriz[lin][col].id = `pixel-${lin+1}.${col+1}`;
@@ -242,7 +214,6 @@ function recuperaMatriz(){
             matriz[lin][col] = matrizRecuperada[lin][col];
             pixel = document.getElementById(`pixel-${lin+1}.${col+1}`).style.backgroundColor = matriz[lin][col];
         }
-        
     }
     }
 }
@@ -255,7 +226,25 @@ function verificaTamanho(){
 
     }
        
+        quadro.innerHTML = '';
+
     
+
+    if(value < 5){
+        creatMatriz(tamanho);
+
+    }if (value > 50) {
+
+        creatMatriz(50);
+
+    }
+
+    else{
+
+        creatMatriz(value);
+
+    }
+
     localStorage.setItem('boardSize', JSON.stringify(value));
     
 }
@@ -266,7 +255,7 @@ function onLoad() {
     color[0].classList.add('selected');
     recuperaPalette();
 
-    if (!tamanho) {
+    if (tamanho === null) {
         creatMatriz(5);
     }
     else{
